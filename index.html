@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screen & Window Info</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    color: #58a6ff;
+    text-align: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .card h2 {
+    font-size: 0.85rem;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #21262d;
+    padding-bottom: 6px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 4px 0;
+  }
+  .label { color: #8b949e; font-size: 0.85rem; }
+  .value {
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 0.95rem;
+    color: #7ee787;
+    font-weight: 600;
+    text-align: right;
+    max-width: 60%;
+    word-break: break-all;
+  }
+  .value.highlight { color: #ffa657; font-size: 1.1rem; }
+  .ua {
+    font-size: 0.75rem;
+    color: #8b949e;
+    word-break: break-all;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+  .updated {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #484f58;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<h1>Screen &amp; Window Info</h1>
+<div class="grid">
+
+  <div class="card">
+    <h2>Physical / Actual Resolution</h2>
+    <div class="row">
+      <span class="label">Device Pixel Ratio</span>
+      <span class="value highlight" id="dpr"></span>
+    </div>
+    <div class="row">
+      <span class="label">Physical Width</span>
+      <span class="value highlight" id="physW"></span>
+    </div>
+    <div class="row">
+      <span class="label">Physical Height</span>
+      <span class="value highlight" id="physH"></span>
+    </div>
+    <div class="row">
+      <span class="label">Physical Resolution</span>
+      <span class="value highlight" id="physRes"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Screen (CSS Pixels)</h2>
+    <div class="row">
+      <span class="label">screen.width</span>
+      <span class="value" id="sw"></span>
+    </div>
+    <div class="row">
+      <span class="label">screen.height</span>
+      <span class="value" id="sh"></span>
+    </div>
+    <div class="row">
+      <span class="label">screen.availWidth</span>
+      <span class="value" id="saw"></span>
+    </div>
+    <div class="row">
+      <span class="label">screen.availHeight</span>
+      <span class="value" id="sah"></span>
+    </div>
+    <div class="row">
+      <span class="label">screen.colorDepth</span>
+      <span class="value" id="cd"></span>
+    </div>
+    <div class="row">
+      <span class="label">screen.orientation</span>
+      <span class="value" id="orient"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Window</h2>
+    <div class="row">
+      <span class="label">innerWidth</span>
+      <span class="value" id="iw"></span>
+    </div>
+    <div class="row">
+      <span class="label">innerHeight</span>
+      <span class="value" id="ih"></span>
+    </div>
+    <div class="row">
+      <span class="label">outerWidth</span>
+      <span class="value" id="ow"></span>
+    </div>
+    <div class="row">
+      <span class="label">outerHeight</span>
+      <span class="value" id="oh"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Document / Viewport</h2>
+    <div class="row">
+      <span class="label">clientWidth</span>
+      <span class="value" id="cw"></span>
+    </div>
+    <div class="row">
+      <span class="label">clientHeight</span>
+      <span class="value" id="ch"></span>
+    </div>
+    <div class="row">
+      <span class="label">scrollWidth</span>
+      <span class="value" id="scw"></span>
+    </div>
+    <div class="row">
+      <span class="label">scrollHeight</span>
+      <span class="value" id="sch"></span>
+    </div>
+    <div class="row">
+      <span class="label">visualViewport scale</span>
+      <span class="value" id="vvs"></span>
+    </div>
+    <div class="row">
+      <span class="label">visualViewport size</span>
+      <span class="value" id="vvd"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Media Queries</h2>
+    <div class="row">
+      <span class="label">prefers-color-scheme</span>
+      <span class="value" id="mcs"></span>
+    </div>
+    <div class="row">
+      <span class="label">pointer</span>
+      <span class="value" id="mptr"></span>
+    </div>
+    <div class="row">
+      <span class="label">hover</span>
+      <span class="value" id="mhov"></span>
+    </div>
+    <div class="row">
+      <span class="label">display-mode</span>
+      <span class="value" id="mdm"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>User Agent</h2>
+    <div class="ua" id="ua"></div>
+  </div>
+
+</div>
+<div class="updated" id="ts"></div>
+
+<script>
+function mq(q) { return window.matchMedia(q).matches; }
+
+function update() {
+  var dpr = window.devicePixelRatio || 1;
+  var sw = screen.width;
+  var sh = screen.height;
+
+  document.getElementById("dpr").textContent = dpr.toFixed(2) + "x";
+  document.getElementById("physW").textContent = Math.round(sw * dpr) + " px";
+  document.getElementById("physH").textContent = Math.round(sh * dpr) + " px";
+  document.getElementById("physRes").textContent = Math.round(sw * dpr) + " × " + Math.round(sh * dpr);
+
+  document.getElementById("sw").textContent = sw + " px";
+  document.getElementById("sh").textContent = sh + " px";
+  document.getElementById("saw").textContent = screen.availWidth + " px";
+  document.getElementById("sah").textContent = screen.availHeight + " px";
+  document.getElementById("cd").textContent = screen.colorDepth + " bit";
+  var o = screen.orientation;
+  document.getElementById("orient").textContent = o ? o.type + " (" + o.angle + "°)" : "N/A";
+
+  document.getElementById("iw").textContent = window.innerWidth + " px";
+  document.getElementById("ih").textContent = window.innerHeight + " px";
+  document.getElementById("ow").textContent = window.outerWidth + " px";
+  document.getElementById("oh").textContent = window.outerHeight + " px";
+
+  var de = document.documentElement;
+  document.getElementById("cw").textContent = de.clientWidth + " px";
+  document.getElementById("ch").textContent = de.clientHeight + " px";
+  document.getElementById("scw").textContent = de.scrollWidth + " px";
+  document.getElementById("sch").textContent = de.scrollHeight + " px";
+
+  var vv = window.visualViewport;
+  if (vv) {
+    document.getElementById("vvs").textContent = vv.scale.toFixed(2) + "x";
+    document.getElementById("vvd").textContent = Math.round(vv.width) + " × " + Math.round(vv.height);
+  } else {
+    document.getElementById("vvs").textContent = "N/A";
+    document.getElementById("vvd").textContent = "N/A";
+  }
+
+  document.getElementById("mcs").textContent = mq("(prefers-color-scheme: dark)") ? "dark" : "light";
+  document.getElementById("mptr").textContent =
+    mq("(pointer: fine)") ? "fine" : mq("(pointer: coarse)") ? "coarse" : "none";
+  document.getElementById("mhov").textContent = mq("(hover: hover)") ? "hover" : "none";
+  var dm = ["browser","standalone","minimal-ui","fullscreen"].find(function(m) {
+    return mq("(display-mode: " + m + ")");
+  });
+  document.getElementById("mdm").textContent = dm || "browser";
+
+  document.getElementById("ua").textContent = navigator.userAgent;
+  document.getElementById("ts").textContent = "Updated: " + new Date().toLocaleTimeString();
+}
+
+update();
+window.addEventListener("resize", update);
+window.addEventListener("orientationchange", update);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", update);
+  window.visualViewport.addEventListener("scroll", update);
+}
+window.matchMedia("(resolution: " + window.devicePixelRatio + "dppx)")
+  .addEventListener("change", update);
+</script>
+</body>
+</html>
